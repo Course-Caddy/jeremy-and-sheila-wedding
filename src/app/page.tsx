@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Countdown, InvitationIntro, Reveal } from "@/components/interactive";
-import { Ballroom, ExperienceIcon, Floral, Flourish, Footer, Monogram, Ribbon } from "@/components/ornaments";
+import { Ballroom, ExperienceIcon, Floral, Flourish, Footer, Monogram, Ribbon, RoseSprig } from "@/components/ornaments";
 import { directions, faq, HONEYMOON_FUND_URL, hotels, schedule, wedding } from "@/lib/wedding";
 
 const experiences = [
@@ -61,10 +61,10 @@ export default function Home() {
             </div>
             <div className="schedule">
               <p className="eyebrow">{wedding.weekday}, {wedding.date}</p>
-              <p>Ceremony at {wedding.time}</p>
-              <ol>
+              <p>Ceremony at {wedding.time}{schedule.length === 0 && " · Reception to follow"}</p>
+              {schedule.length > 0 && <ol>
                 {schedule.map((item) => <li key={item.title}><span>{item.time}</span><h3>{item.title}</h3></li>)}
-              </ol>
+              </ol>}
               <p className="attire">{wedding.attire}</p>
             </div>
           </div>
@@ -120,7 +120,7 @@ export default function Home() {
       </section>
 
       <section className="rsvp-band" aria-labelledby="rsvp-heading">
-        <Floral corner="top-right" />
+        <RoseSprig />
         <Reveal className="centered">
           <Flourish />
           <h2 id="rsvp-heading" className="section-title">Kindly Reply</h2>

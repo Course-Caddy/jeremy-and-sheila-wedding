@@ -1,12 +1,11 @@
 import { meals } from "./wedding";
 
-type Meal = (typeof meals)[number];
-type Guest = { name: string; meal: Meal; dietary: string };
+type Guest = { name: string; meal?: string; dietary: string };
 type Reply = { name: string; email: string; phone: string; note: string };
 
 export type RSVP = Reply & (
   | { attending: false }
-  | { attending: true; meal: Meal; dietary: string; song: string; guest: Guest | null }
+  | { attending: true; meal?: string; dietary: string; song: string; guest: Guest | null }
 );
 
 export type RSVPField = "name" | "email" | "phone" | "note" | "attending" | "meal" | "dietary" | "song" | "plusOne" | "guestName" | "guestMeal" | "guestDietary";
@@ -34,6 +33,7 @@ export function validateRSVP(input: unknown): Validation {
   }
 
   function readMeal(value: unknown, field: "meal" | "guestMeal") {
+    if (meals.length === 0) return undefined;
     const meal = meals.find((option) => option === value);
     if (!meal) errors[field] = "Please choose a meal.";
     return meal;
@@ -62,11 +62,11 @@ export function validateRSVP(input: unknown): Validation {
     const guestName = read(input.guest.name, "guestName", 120, "Please enter your guest’s full name.");
     const guestMeal = readMeal(input.guest.meal, "guestMeal");
     const guestDietary = read(input.guest.dietary, "guestDietary", 1000);
-    if (guestMeal) guest = { name: guestName, meal: guestMeal, dietary: guestDietary };
+    guest = { name: guestName, meal: guestMeal, dietary: guestDietary };
   } else if (input.guest !== null) {
     errors.plusOne = "Please tell us whether you’re bringing a guest.";
   }
 
-  if (Object.keys(errors).length || !meal) return { ok: false, errors };
+  if (Object.keys(errors).length) return { ok: false, errors };
   return { ok: true, value: { ...reply, attending: true, meal, dietary, song, guest } };
 }

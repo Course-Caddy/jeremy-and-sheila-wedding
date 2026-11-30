@@ -95,6 +95,7 @@ export function RSVPForm() {
   }
 
   function meal(field: "meal" | "guestMeal", label: string) {
+    if (meals.length === 0) return null;
     return <div className="field">
       <label htmlFor={field}>{label}</label>
       <select id={field} name={field} defaultValue="" required {...validationProps(field)}>

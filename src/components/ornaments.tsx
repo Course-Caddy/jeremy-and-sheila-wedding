@@ -21,6 +21,16 @@ export function Floral({ corner, eager = false }: { corner: "top-right" | "botto
   );
 }
 
+export function RoseSprig() {
+  return <svg className="rose-sprig" viewBox="0 0 180 200" fill="none" stroke="currentColor" strokeWidth=".9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M26 199c54-34 86-79 98-141M73 160c-5-30-14-52-31-70m66 25c11-19 26-32 47-41" />
+    <path d="M123 65c-19-6-34-22-29-36 4-12 16-13 24-18 9-6 22-5 29 2 7 6 8 14 12 20 6 11-8 28-36 32Z" />
+    <path d="M95 30c13-7 18 1 27 9 13 10 27 4 36-6m-39-22c-10 8-6 18 3 22 10 4 24 0 25-9 1-8-15-11-20-4-4 5 4 8 10 4m-15 15c-11 3-11 16 1 26m21-21c0 10-10 18-21 21" />
+    <path d="M42 91c-17 1-27-10-24-28 14-1 27 9 24 28Zm0 0L23 69m132 5c-2-14 8-25 20-27 3 14-5 26-20 27Zm0 0 15-20" />
+    <path d="M58 174c-17-1-28-12-31-26 15 1 30 9 31 26Zm0 0-24-20m51-9c15-22 33-25 53-24-9 18-28 26-53 24Zm0 0 44-19m-63 4c-16-8-22-19-20-36 14 7 24 20 20 36Zm0 0-14-27" />
+  </svg>;
+}
+
 export function Flourish() {
   return <svg className="flourish" viewBox="0 0 180 30" fill="none" aria-hidden="true">
     <path d="M1 15h178M56 15c20 0 31-3 42-11 13-9 22-1 9 8M123 15c-20 0-31 3-42 11-13 9-22 1-9-8" stroke="currentColor" strokeWidth=".85" />
