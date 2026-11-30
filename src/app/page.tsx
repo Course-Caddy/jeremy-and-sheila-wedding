@@ -102,7 +102,7 @@ export default function Home() {
             {experiences.map(({ kind, title }) => <div key={kind}><ExperienceIcon kind={kind} /><h3>{title}</h3></div>)}
           </div>
           {HONEYMOON_FUND_URL
-            ? <a className="button" href={HONEYMOON_FUND_URL}>Contribute to our honeymoon</a>
+            ? <a className="button" href={HONEYMOON_FUND_URL} target="_blank" rel="noopener noreferrer">Contribute to our honeymoon</a>
             : <><button className="button" disabled>Contribute to our honeymoon</button><p className="placeholder-note">Fund link to come.</p></>}
         </Reveal>
       </section>

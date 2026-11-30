@@ -34,7 +34,7 @@ export const hotels: Hotel[] = [
   { brand: "Hilton", name: "Hilton Raleigh North Hills", address: "Raleigh, NC", area: "North Raleigh · about 12 mi" },
 ];
 
-export const HONEYMOON_FUND_URL: string | undefined = undefined;
+export const HONEYMOON_FUND_URL: string | undefined = "https://www.honeyfund.com/site/spence-penderman-06-05-2027";
 
 export const meals: string[] = [];
 
