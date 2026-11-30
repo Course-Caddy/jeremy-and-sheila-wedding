@@ -86,18 +86,17 @@ body:has(dialog[open]) { overflow: hidden; }
 .countdown > div + div { border-left: 1px solid #c0a674a0; }
 .countdown dd { font-size: 1.18rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .countdown dt { font-size: .61rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
-.floral { position: absolute; z-index: -1; pointer-events: none; height: auto; mix-blend-mode: multiply; animation: breathe 16s ease-in-out infinite alternate; }
-.floral--top-right { top: 0; right: 0; width: min(57%, 27.5rem); transform-origin: top right; mask-image: linear-gradient(to top, transparent, #000 18%); }
-.floral--bottom-left { bottom: 0; left: 0; width: min(37%, 19.6rem); transform-origin: bottom left; mask-image: linear-gradient(to left, transparent, #000 24%); }
+.floral { position: absolute; z-index: -1; pointer-events: none; height: auto; mix-blend-mode: multiply; }
+.floral--top-right { top: 0; right: 0; width: min(57%, 27.5rem); mask-image: linear-gradient(to top, transparent, #000 18%); }
+.floral--bottom-left { bottom: 0; left: 0; width: min(37%, 19.6rem); mask-image: linear-gradient(to left, transparent, #000 24%); }
 .ribbon { position: absolute; width: min(46%, 23.5rem); bottom: -1px; right: -1px; z-index: -1; opacity: .88; pointer-events: none; }
 .glints { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.glints i { position: absolute; width: .52rem; aspect-ratio: 1; background: #caa25b; clip-path: polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); animation: glint 11s ease-in-out infinite; }
+.glints i { position: absolute; width: .52rem; aspect-ratio: 1; background: #caa25b; clip-path: polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); animation: glint 11s ease-in-out infinite; will-change: transform, opacity; }
 .glints i:nth-child(1) { top: 24%; left: 19%; }
 .glints i:nth-child(2) { top: 38%; right: 23%; animation-delay: -4s; }
 .glints i:nth-child(3) { top: 64%; right: 19%; animation-delay: -7s; }
 .glints i:nth-child(4) { top: 53%; left: 17%; animation-delay: -8s; }
 .glints i:nth-child(5) { top: 12%; left: 32%; animation-delay: -3s; }
-@keyframes breathe { to { transform: scale(1.045); } }
 @keyframes glint { 0%, 100% { opacity: .08; transform: translateY(.5rem); } 50% { opacity: .34; transform: translateY(-.5rem); } }
 
 .section { padding: clamp(3.5rem, 8vw, 7rem) clamp(1.3rem, 5vw, 3rem); }
