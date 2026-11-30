@@ -39,8 +39,8 @@ export const HONEYMOON_FUND_URL: string | undefined = "https://www.honeyfund.com
 export const meals: string[] = [];
 
 export const faq = [
-  { question: "Are children invited?", answer: "Please refer to the names on your invitation when planning who will attend." },
-  { question: "Where should I park?", answer: "Please check back for parking details at the ballroom." },
+  { question: "Are children invited?", answer: "We love your little ones, but our wedding will be an adults-only celebration. We hope you'll enjoy a night off and celebrate with us!" },
+  { question: "Where should I park?", answer: "The ballroom sits in a large parking lot with more than enough room for everyone, so just pull in and park." },
   { question: "What should I wear?", answer: `The dress code is ${wedding.attire.toLowerCase()}. A suit, tuxedo, evening gown, or formal cocktail dress is welcome.` },
   { question: "May I bring a plus-one?", answer: "If your invitation includes a guest, please include their name when you RSVP." },
   { question: "When should I RSVP?", answer: `Please reply by ${wedding.replyBy}.` },
