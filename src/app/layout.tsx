@@ -11,7 +11,6 @@ const serif = Cormorant_Garamond({ weight: ["400", "500", "600", "700"], style: 
 export const metadata: Metadata = {
   title: { default: `${wedding.bride} & ${wedding.groom} | ${wedding.date}`, template: "%s | Sheila & Jeremy" },
   description: `Join ${wedding.brideFullName} and ${wedding.groomFullName} for their wedding on ${wedding.date} in ${wedding.city}.`,
-  icons: { icon: "/monogram.svg" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
