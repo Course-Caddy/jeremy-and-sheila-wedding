@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { Flourish, Monogram } from "@/components/ornaments";
-import { meals } from "@/lib/wedding";
+import { meals, RSVP_ENDPOINT } from "@/lib/wedding";
 import { validateRSVP, type RSVPErrors, type RSVPField } from "@/lib/rsvp";
 
 export function RSVPForm() {
@@ -48,10 +48,16 @@ export function RSVPForm() {
     setErrors({});
     setSending(true);
     try {
-      const response = await fetch("/api/rsvp", {
+      if (!RSVP_ENDPOINT) {
+        setFailure("Online RSVPs aren’t open just yet. Please check back soon!");
+        return;
+      }
+      // Google Apps Script only accepts "simple" cross-site requests, so the JSON
+      // is sent as text/plain. The script parses it and validates it again.
+      const response = await fetch(RSVP_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(result.value),
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ ...result.value, website: data.get("website") ?? "" }),
       });
       const reply = await response.json();
       if (!response.ok || reply.ok !== true) {
@@ -124,6 +130,9 @@ export function RSVPForm() {
   </div>;
 
   return <form className="reply-form" ref={formRef} onSubmit={submit} noValidate>
+    {/* Spam trap: hidden from people, often filled in by bots. */}
+    <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
+      style={{ position: "absolute", left: "-10000px", width: 1, height: 1, opacity: 0 }} />
     {text("name", "Full name", 120, "text", "name", true)}
     <div className="form-row">
       {text("email", "Email address", 254, "email", "email", true)}

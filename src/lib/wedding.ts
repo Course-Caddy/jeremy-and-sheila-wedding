@@ -34,6 +34,10 @@ export const hotels: Hotel[] = [
   { brand: "Hilton", name: "Hilton Raleigh North Hills", address: "Raleigh, NC", area: "North Raleigh · about 12 mi" },
 ];
 
+// Google Apps Script web app that saves RSVPs to the Google Sheet.
+// Paste the "Web app URL" here after deploying google-apps-script/Code.gs (see its README).
+export const RSVP_ENDPOINT = "";
+
 export const HONEYMOON_FUND_URL: string | undefined = "https://www.honeyfund.com/site/spence-penderman-06-05-2027";
 
 export const meals: string[] = [];
