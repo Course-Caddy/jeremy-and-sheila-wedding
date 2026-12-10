@@ -34,6 +34,12 @@ export const hotels: Hotel[] = [
   { brand: "Hilton", name: "Hilton Raleigh North Hills", address: "Raleigh, NC", area: "North Raleigh · about 12 mi" },
 ];
 
+// Passphrase for the splash page (currently "Married2027"; capitals and spaces don't matter).
+// Only a scrambled hash is stored here so the word isn't readable in the public code.
+// To change it, run:  node scripts/passphrase-hash.mjs "NewPassphrase"  and paste the result.
+// Changing it asks everyone to enter the new one.
+export const PASSPHRASE_HASH = "y3tst5r69b";
+
 // Google Apps Script web app that saves RSVPs to the Google Sheet.
 // Paste the "Web app URL" here after deploying google-apps-script/Code.gs (see its README).
 export const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbyk3dWizXxaBGw4DPwqFTeHTtZhKFphbHLDSnkn65JyMkYk5u-6AagJniSaPMyK2g8vcw/exec";
